@@ -88,12 +88,17 @@ def main():
     ap.add_argument("--target", type=int, default=10000, help="index to predict (default 10000)")
     args = ap.parse_args()
 
-    if args.file:
-        r = [int(line.strip()) for line in open(args.file) if line.strip()]
-    elif args.values:
-        r = [int(v) for v in args.values]
-    else:
-        r = CAPTURED
+    try:
+        if args.file:
+            # utf-8-sig also accepts files saved by Windows editors with a BOM
+            with open(args.file, encoding="utf-8-sig") as fh:
+                r = [int(line.strip()) for line in fh if line.strip()]
+        elif args.values:
+            r = [int(v) for v in args.values]
+        else:
+            r = CAPTURED
+    except (OSError, ValueError) as e:
+        sys.exit(f"could not read input: {e}")
     if len(r) != 6:
         sys.exit("exactly six consecutive outputs are required")
     first = args.first_index

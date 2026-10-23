@@ -19,3 +19,14 @@ Run:
     ..\publish\C3.exe
     ..\publish\C3.exe <v995> ... <v1000>
     ..\publish\C3.exe --file ..\..\outputs.txt
+
+## Second-LCG test
+`test_other_lcg.txt` holds R995..R1000 of a different LCG with known parameters
+(N = 2^127 - 1, x = 987654321987654321987654321, beta = 123456789123456789, R0 = 424242424242424242424242).
+Regenerate it with `python python/make_test_lcg.py > test_other_lcg.txt`; both recoverers must print
+those parameters back (screenshot 06).
+
+## Not tracked in git (add to the submission zip)
+- `csharp/publish/C3.exe` (built by the publish command above; `publish/` is gitignored)
+- 20-second MP4 of C3.exe recovering R10000 (`*.mp4` is gitignored)
+- C3 report PDF (operational risk + recommended PRNG)
