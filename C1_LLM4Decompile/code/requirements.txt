@@ -1,0 +1,4 @@
+# Google Colab (T4 GPU) already provides python3, gcc, objdump, torch, pandas, matplotlib.
+# The notebook installs these itself:
+transformers
+accelerate

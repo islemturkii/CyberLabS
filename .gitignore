@@ -1,0 +1,6 @@
+**/bin/
+**/obj/
+**/publish/
+*.mp4
+__pycache__/
+.venv/

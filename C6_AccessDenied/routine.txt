@@ -1,0 +1,10 @@
+﻿Challenge 6 - Access Denied : recovered authentication routine (from the course PDF)
+
+AuthClass ELTE_2026_university
+{
+    self.username = ELTE_2026
+    rx = Crypt_SECRET_hash(passwd.input)
+    if b64.encode(hex.decode(rx)) ==
+        "Ey7oBe1cuGLLD2hvwcR1L/bDRi+kvGdN3MkxFkyWLyY="
+    {"Access granted!"}
+}
