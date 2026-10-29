@@ -5,3 +5,4 @@
 __pycache__/
 .venv/
 *.zip
+!WYEM7U/C1_LLM4Decompile/dataset/C1_dataset_all100.zip

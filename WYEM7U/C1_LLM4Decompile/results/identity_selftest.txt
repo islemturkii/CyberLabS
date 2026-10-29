@@ -1,0 +1,12 @@
+Identity self-test (DECOMPILER = "identity"), all 100 programs, 1200 tasks, gcc 13.3.0 / GNU objdump 2.42, run 2026-10-29 with the cells of C1_pipeline.ipynb
+1100/1200 done, re-executable so far 1100
+1150/1200 done, re-executable so far 1150
+1200/1200 done, re-executable so far 1200
+finished 1200 tasks
+Counter({'re_executable': 1200})
+
+real	6m20.047s
+user	5m39.155s
+sys	0m34.161s
+
+[exited with code 0]
