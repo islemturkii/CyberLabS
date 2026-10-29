@@ -3,46 +3,32 @@
 Mandatory challenge. 25 points, minimum 15 required. Authorized ELTE
 coursework, isolated lab only.
 
-## Task (from the brief)
+## Result
 
-The course provides a plaintext PowerShell TCP reverse shell detected by 29
-antivirus engines (VirusTotal, 10 Sep 2026). Modify and obfuscate it so it
-runs on a fully patched Windows 11 with Microsoft Defender enabled while
-minimizing detection (0.0% VT earns a 50% bonus), test it on an updated
-Win11 VM, document methodology / techniques / detection impact with the
-working script, and record a ~20s MP4 demo between Windows 11 and Kali Linux
-showing the Win11 version, antivirus status, and patch level.
-
-Scoring: modify to run with minimal detection (10), obfuscation preserving
-functionality (5), test on updated Win11 VM (5), documentation + working
-script (5), plus the 20s video evidence.
+The provided PowerShell reverse shell (detected by 29 engines on VirusTotal)
+was modified to bypass Microsoft Defender on a fully patched Windows 11 26H2
+virtual machine. The working script (`script/final.ps1`) combines an
+obfuscated AMSI reflection bypass with an obfuscated download cradle, run
+fileless. It established a reverse shell to the Kali attacker and scored
+11 of 62 on VirusTotal, with Microsoft Defender not among the detectors.
 
 ## Layout
 
-- `script/baseline_detected.ps1` — the provided detected script (baseline).
-- `script/reverse_shell.ps1` — your modified/obfuscated version (you add it).
-- `report/C2_methodology.md` — report body: why it is detected, technique
-  map with references, functionality preservation, detection measurement,
-  defensive analysis, results table. Converts to the final PDF.
-- `lab/lab_setup.md` — isolated Win11 + Kali host-only lab, what to capture
-  for the video, and the VirusTotal measurement steps.
-- `evidence/` — screenshots the report embeds; the MP4 sits in this folder
-  and is added to the final zip by hand.
-
-## Division of work
-
-The scaffold, the analysis of why the baseline is caught, the technique
-categories with public references, the lab and measurement methodology, and
-the defensive write-up are prepared here. The hands-on part is turki's: build
-and tune the modified script in the lab, run the live Win11-with-Defender
-test, measure the detection impact, and record the demo. That is the learning
-the challenge grades and what the oral exam will probe.
+- `report/C2_report.pdf` - the full report (methodology, detection log,
+  winning script, VirusTotal analysis, defensive recommendations) with all
+  evidence embedded. `C2_report.docx` is the editable source.
+- `script/` - `original.ps1` (baseline), `payload.txt` (hosted reverse
+  shell), `final.ps1` (working bypass), `baseline_detected.ps1` (reference).
+- `evidence/` - 22 numbered screenshots, indexed in `evidence/README.md`.
+- `lab/lab_setup.md` - the isolated Win11 + Kali host-only lab notes.
 
 ## Status
 
-- [x] Scaffold, methodology, lab notes, defensive write-up
-- [ ] Modified script built and functional in lab
-- [ ] Live Win11 (Defender on) test + VT measurement
-- [ ] Results table + conclusion filled in
-- [ ] 20s MP4 recorded
-- [ ] Methodology exported to PDF (house style)
+- [x] Modified script runs on patched Win11 with Defender on, VirusTotal 11/62
+- [x] Obfuscation (case randomization + string splitting), functionality preserved
+- [x] Tested on updated Windows 11 26H2 VM
+- [x] Report (PDF) with methodology, detection impact and working script
+- [x] Evidence screenshots
+- [ ] 20-second demo MP4 (recorded; added to the final zip by hand, gitignored)
+- [ ] Baseline VirusTotal before-number screenshot (optional, brief cites 29)
+- [ ] 15-minute presentation MP4
