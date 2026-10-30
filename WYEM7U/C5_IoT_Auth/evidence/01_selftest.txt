@@ -1,0 +1,14 @@
+{
+  "request": {
+    "op": "authenticate",
+    "message": "0011223344556677",
+    "transport_key": "0000000000000000"
+  },
+  "token": "44c2c5b5e06a38ab",
+  "SID": "53454e534f522d31",
+  "recovered_K1": "1796a9d5eb6d73ed",
+  "formula": "K1 = token XOR message XOR SID"
+}
+secret   K1: 1796a9d5eb6d73ed
+recovered  : 1796a9d5eb6d73ed
+SUCCESS
