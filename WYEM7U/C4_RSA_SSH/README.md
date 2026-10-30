@@ -25,7 +25,14 @@ evidence/
   validation.txt           openssl -check and public-key diff transcript
   recovery_output.txt      full run of recover_c4.py
 report/
-  C4_report.docx / .pdf    write-up (weakness, method, verification, fix)
+  C4_report.docx / .pdf    write-up (weakness, method, verification, fix, figures)
+screenshots/
+  01_public_key.png        the input RSA public key
+  02_extract_N_e.png       N = 2049-bit, e = 65537
+  03_recovery_run.png      recover_c4.py: factor, rebuild, validate
+  04_key_files.png         recovered key files written
+  05_ssh_setup.png         recovered key installed, sshd started (Kali)
+  06_ssh_login.png         live SSH login with the recovered key (Kali)
 ```
 
 ## Reproduce
