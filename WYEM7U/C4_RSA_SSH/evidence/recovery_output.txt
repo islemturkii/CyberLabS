@@ -1,0 +1,16 @@
+[*] Loaded public key from public.pub
+    N bit length : 2049
+    public exp e : 65537
+[*] Factoring N with Pollard's p-1 ...
+[+] Recovered factors:
+    p prime? True ( 1024 bits )
+    q prime? True ( 1025 bits )
+    p-1: largest prime factor = 67708750691629597965254246559581162560242220151879478908468484501523291377100127850749926752725841288138644164662181722270709363460241306642835855181154232958049154782932127550343446443424496755871753722317664876658686899595767595704527357123261981698481483770955873784363313972017037903859277072632355449  -> has a large prime factor (strong)
+    q-1: largest prime factor = 98663  -> SMOOTH (weak)
+[+] Reconstructed private key:
+    phi(N) bits : 2049
+    d bits      : 2049
+    modulus identical to input : True
+    encrypt/decrypt round-trip : True
+    derived public key matches : True
+[+] Wrote recovered_key.pem, id_rsa (OpenSSH), id_rsa.pub

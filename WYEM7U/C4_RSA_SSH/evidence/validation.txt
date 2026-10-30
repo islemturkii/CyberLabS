@@ -1,0 +1,6 @@
+=== openssl validation (recorded) ===
+$ openssl rsa -in recovered_key.pem -check -noout
+RSA key ok
+
+$ diff <(openssl pkey -pubin -in public.pub -pubout) <(openssl rsa -in recovered_key.pem -pubout)
+-> (no output = PUBLIC KEYS IDENTICAL)
