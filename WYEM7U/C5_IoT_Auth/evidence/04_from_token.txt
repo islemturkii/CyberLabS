@@ -1,0 +1,8 @@
+{
+  "message": "0011223344556677",
+  "transport_key": "0000000000000000",
+  "token": "f2e6afb4eef14c5e",
+  "SID": "53454e534f522d31",
+  "recovered_K1": "a1b2c3d4e5f60718",
+  "formula": "K1 = token XOR message XOR SID"
+}

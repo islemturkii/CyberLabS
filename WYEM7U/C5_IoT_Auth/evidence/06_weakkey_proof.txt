@@ -1,0 +1,20 @@
+Weak-key equivalence proof (why the attack persists through all 64 rounds)
+========================================================================
+canonical weak key : 0101010101010101 (on blacklist: True )
+attack key         : 0000000000000000 (on blacklist: False )
+
+1) DES ignores the parity (low) bit of each byte, so the two keys are the
+   same 56-bit key. Identical ciphertext on a random block:
+   E_weak(b) = 207a6992b54d2029
+   E_atk (b) = 207a6992b54d2029  equal: True
+
+2) For the attack key, DES encryption == decryption (E == D):
+   E(x)==D(x) for 1000 random x: True
+
+3) Therefore each round y = E(x) XOR D(x) XOR x = x, and x<-E(y)=D(y)=E(x)
+   regardless of the secret bit. E is an involution, so E(E(x))==x:
+   E(E(x))==x for 1000 random x: True
+
+4) 64 rounds is even -> x_final = E^64(m) = m. Token = m XOR K1 XOR SID.
+   Net effect of the whole 64-round loop is the identity on m:
+   E^64(m) == m: True
