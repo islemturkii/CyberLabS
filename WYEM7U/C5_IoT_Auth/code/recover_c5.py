@@ -29,6 +29,7 @@ import sys
 from legacy_auth import (
     SID,
     ATTACK_TRANSPORT_KEY,
+    CANONICAL_WEAK_KEYS,
     authenticate,
     recover_k1_from_token,
     xor,
@@ -166,6 +167,41 @@ def cmd_verify(args):
     return 1
 
 
+def cmd_proof(_):
+    """Demonstrate why a weak-key query defeats all 64 rounds."""
+    import os
+
+    weak = bytes.fromhex("0101010101010101")  # canonical, blacklisted
+    atk = ATTACK_TRANSPORT_KEY                 # 0000000000000000, NOT blacklisted
+    print("Why the weak-key attack survives all 64 rounds")
+    print("=" * 62)
+    print("canonical weak key :", weak.hex(), "(blacklisted:",
+          weak.hex() in CANONICAL_WEAK_KEYS, ")")
+    print("attack key         :", atk.hex(), " (blacklisted:",
+          atk.hex() in CANONICAL_WEAK_KEYS, ")")
+    print()
+    b = os.urandom(8)
+    print("1) DES ignores key parity bits, so the two keys are the SAME cipher key:")
+    print("   E_weak(b) =", E(weak, b).hex())
+    print("   E_atk (b) =", E(atk, b).hex(), " equal:", E(weak, b) == E(atk, b))
+    print()
+    print("2) For the attack key, encryption == decryption (E == D):")
+    print("   E(x)==D(x) over 1000 random x:",
+          all(E(atk, (x := os.urandom(8))) == D(atk, x) for _ in range(1000)))
+    print()
+    print("3) Each round y = E(x) XOR D(x) XOR x = x, and both branches equal E(x),")
+    print("   so the secret bit is never read. E is an involution, E(E(x))==x:")
+    print("   E(E(x))==x over 1000 random x:",
+          all(E(atk, E(atk, (x := os.urandom(8)))) == x for _ in range(1000)))
+    print()
+    x = x0 = os.urandom(8)
+    for _ in range(64):
+        x = E(atk, x)
+    print("4) 64 rounds is even, so E^64(m) = m and token = m XOR K1 XOR SID:")
+    print("   E^64(m) == m:", x == x0)
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description="C5 legacy IoT key recovery")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -183,12 +219,15 @@ def main():
     v = sub.add_parser("verify")
     v.add_argument("--k1", required=True)
 
+    sub.add_parser("proof")
+
     args = p.parse_args()
     return {
         "selftest": cmd_selftest,
         "attack": cmd_attack,
         "from-token": cmd_from_token,
         "verify": cmd_verify,
+        "proof": cmd_proof,
     }[args.cmd](args)
 
 
