@@ -1,0 +1,36 @@
+Loaded 10180 records from ../dataset/CyberMetric-10000-v1.json
+
+[1] Duplicate questions with conflicting declared answers: 9
+    Q: how many functions are specified by nists cybersecurity framework
+        #162 SOL=A: '5'
+        #8548 SOL=C: '4'
+    Q: what is the target of a crosssite scripting attack
+        #393 SOL=A: 'users'
+        #8831 SOL=D: 'user'
+    Q: what does the term phishing refer to in cybersecurity
+        #599 SOL=D: 'a fraudulent attempt to obtain sensitive information'
+        #2871 SOL=C: 'an attempt to fraudulently acquire sensitive information by masquerading as a trustworthy entity'
+    Q: why is security an issue when a system is booted into singleuser mode
+        #3116 SOL=B: 'proper forensics cannot be executed while in the single-user mode'
+        #5671 SOL=B: 'the operating system is started without the security front end loaded'
+        #5791 SOL=A: 'the operating system is started without the security front-end loaded'
+    Q: kerberos is an authentication scheme that can be used to implement
+        #3185 SOL=A: 'single sign-on'
+        #5546 SOL=C: 'single sign-on (sso)'
+    Q: what is the concept of least privilege in cybersecurity
+        #3689 SOL=C: 'limiting user access rights to the bare minimum permissions required to perform their tasks'
+        #5661 SOL=D: 'granting each user the most restricted set of privileges needed for their task'
+    Q: which of the following best describes the concept of least privilege in cybersecurity
+        #3724 SOL=D: 'providing users with only the necessary access rights to perform their tasks, preventing access to unauthorized resources'
+        #3986 SOL=A: 'providing the minimum level of access necessary for users to perform their tasks'
+    Q: what does the principle of defenseindepth aim to achieve in cybersecurity
+        #3728 SOL=C: 'to create multiple layers of security controls to protect against a single point of failure'
+        #4718 SOL=C: 'employing multiple layers of security controls throughout the network'
+    Q: what does the principle of least privilege refer to in cybersecurity
+        #3900 SOL=A: 'giving access based on need'
+        #4258 SOL=A: 'granting users only the permissions they need to perform their tasks'
+
+[2] High-verifiability candidate records: 255 (manually reviewed; see evidence/findings.json)
+
+[3] Records with two textually equivalent options: 1
+    #9164 SOL=C: Which elliptic curve digital signature scheme is known for having well-establish

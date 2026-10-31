@@ -23,6 +23,20 @@ CyberMetric is a cybersecurity question-and-answer dataset produced with retriev
 
 The dataset records carry no built-in identifier, so each record is identified by its release and its 0-based position in the `questions` array, for example **CyberMetric-10000 #2201**, together with the quoted question text. A copy of the audited file is included under `dataset/` so every finding can be reproduced offline.
 
+### Records examined
+
+| Stage | Count |
+|---|---|
+| Records in the release | 10,180 |
+| Records triaged automatically (all records) | 10,180 |
+| High-verifiability candidates surfaced and read in full | 255 |
+| Duplicate-question groups with conflicting answers inspected | 9 |
+| Records with two textually equivalent options inspected | 1 |
+| Findings reported | 10 |
+| Candidates examined and rejected | logged in `evidence/rejected_candidates.md` |
+
+Every one of the 10,180 records passed through the automated triage in `code/triage.py`. The triage then narrowed the set to 255 high-verifiability candidates (plus the nine duplicate-answer groups and the one duplicate-option record), and each of those was read in full and checked by hand. The exact triage output, including these counts, is saved in `evidence/triage_report.txt`.
+
 ## 3. Review method
 
 The audit used a three-stage pipeline. The scripts are in `code/`.
@@ -40,6 +54,7 @@ The audit used a three-stage pipeline. The scripts are in `code/`.
 - Paraphrases of a correct answer, source-relative claims, and softer "arguably a better option" cases were rejected rather than reported, to avoid the 2.5-point penalty for flagging a valid pair.
 - Duplicate questions were treated as findings only when the two records give **genuinely contradictory** answers with a verifiable correct value; mere paraphrase or formatting differences were rejected.
 - Records whose wording is correct but whose declared solution is wrong were reported as answer errors (for example finding 1); records whose declared option is defensible but whose **stem** states a false fact were reported as stem errors (findings 6 and 10).
+- **Internal cross-validation.** Where the dataset answers the same fact elsewhere, that second record was used as an independent check on the finding. Four of the ten findings are corroborated this way: the handshake order (finding 1, confirmed by records #3309/#3363/#8590), the NIST function count (finding 2, contradicted by record #162), and the private-address standard (finding 10, where records #8594/#9706 cite RFC 1918 correctly). A finding that the dataset contradicts itself on is very hard to dispute.
 
 ## 4. Summary of findings
 

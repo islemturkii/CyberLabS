@@ -57,5 +57,10 @@ python3 verify_findings.py                                # confirm all 10 recor
 Dataset source: `https://github.com/cybermetric/CyberMetric` (main).
 Audited file SHA-256: `bd4ff2a96a930211ebd2429639bc386833604c1de783806941541be6b6367ec1`.
 
+Records examined: all 10,180 triaged automatically; 255 high-verifiability candidates read
+in full (plus 9 duplicate-answer groups and 1 duplicate-option record); 10 reported;
+rejected candidates logged in `evidence/rejected_candidates.md`. Triage output saved in
+`evidence/triage_report.txt`.
+
 Scope note: this is authorized coursework (ELTE Cyber Security Lab II). No video or
 presentation is required for Challenge 7.
