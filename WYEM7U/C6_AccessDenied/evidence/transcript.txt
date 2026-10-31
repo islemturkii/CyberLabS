@@ -1,0 +1,31 @@
+C6 Access Denied - verifier transcript (reproducible from a clean checkout)
+Dependencies: Python 3 standard library only (base64, hashlib).
+Run:  python3 code/verifier.py "aLkM8"      # accepted
+      python3 code/verifier.py "aLkM9"      # negative test, one character changed
+
+================ ACCEPTED BRANCH ================
+Input (password)      : aLkM8
+Input bytes (UTF-8)   : 614c6b4d38
+Hash algorithm        : sha256
+rx = hash hex (64)    : 132ee805ed5cb862cb0f686fc1c4752ff6c3462fa4bc674ddcc931164c962f26
+hex.decode(rx) bytes  : 132ee805ed5cb862cb0f686fc1c4752ff6c3462fa4bc674ddcc931164c962f26
+b64.encode(...)       : Ey7oBe1cuGLLD2hvwcR1L/bDRi+kvGdN3MkxFkyWLyY=
+Expected (STORED)     : Ey7oBe1cuGLLD2hvwcR1L/bDRi+kvGdN3MkxFkyWLyY=
+Comparison            : EQUAL
+Result                : Access granted!
+
+========= NEGATIVE TEST (one char changed: 8 -> 9) =========
+Input (password)      : aLkM9
+Input bytes (UTF-8)   : 614c6b4d39
+Hash algorithm        : sha256
+rx = hash hex (64)    : 408278a50a8159e5d4fc729c536ffa2ff98fd56e5558e26fe42c3f80f98ebe0c
+hex.decode(rx) bytes  : 408278a50a8159e5d4fc729c536ffa2ff98fd56e5558e26fe42c3f80f98ebe0c
+b64.encode(...)       : QIJ4pQqBWeXU/HKcU2/6L/mP1W5VWOJv5Cw/gPmOvgw=
+Expected (STORED)     : Ey7oBe1cuGLLD2hvwcR1L/bDRi+kvGdN3MkxFkyWLyY=
+Comparison            : different
+Result                : Access denied
+
+Which intermediate value changes when the last character changes:
+  rx (the SHA-256 digest) changes completely (avalanche); therefore hex.decode(rx)
+  and b64.encode(...) also change, and the comparison fails. The username/encodings
+  do not change - only the hash output and everything derived from it.
