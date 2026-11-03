@@ -3,22 +3,20 @@
 **ELTE Cyber Security Lab II · 2026/2027 · Challenge 7 · Islem Turki · Neptun WYEM7U**
 
 > This is the plain-text companion to `C7_report.pdf` / `C7_report.docx`. The PDF and docx
-> embed the seven evidence screenshots (section 9); here they are referenced by filename.
+> embed the seven evidence screenshots (section 8); here they are referenced by filename.
 
-## 1. Task and Points Mapping
+## Requirements and where they are answered
 
-This report documents Challenge 7 of Cyber Security Lab II: auditing a larger CyberMetric release as a security-content reviewer and reporting ten incorrect question-answer records, each with a reproducible evidence trail. The table below maps every requirement in the brief to where this report answers it and to the supporting evidence.
+| Requirement | Points | Where it is answered |
+|---|---|---|
+| Report ten incorrect question-answer pairs, each explained (2.5 points each) | 25 | Sections 5, 6 |
+| Use an LLM only for triage, then manually validate every finding | . | Sections 3, 4 |
+| Review table: record id, quoted claim, correction, source, rationale | . | Section 6 |
+| Concise methodology with false-positive controls | . | Sections 3, 4 |
+| Dataset version and number of records examined | . | Sections 2, 3 |
+| Handle duplicates, multiple interpretations, incomplete answers, wrong solutions | . | Section 7 |
 
-| Requirement (brief) | Points | Section(s) | Evidence |
-|---|---|---|---|
-| Report ten incorrect question-answer pairs, each explained (2.5 points each) | 25 | 6, 7 | `evidence/review_table.csv`, `evidence/findings.json` |
-| Use an LLM only for triage, then manually validate every finding | part of 25 | 4, 5 | `code/triage.py`, `code/triage_prompt.md`, `code/verify_findings.py` |
-| Review table: record id, quoted claim, correction, source, rationale | part of 25 | 7 | `evidence/review_table.csv` |
-| Concise methodology with false-positive controls | part of 25 | 4, 5 | `evidence/rejected_candidates.md` |
-| Dataset version and number of records examined | part of 25 | 3, 4 | `evidence/SHA256SUMS.txt`, `evidence/triage_report.txt` |
-| Handle duplicates, multiple interpretations, incomplete answers, wrong solutions | part of 25 | 8 | section 8 |
-
-## 2. Executive Summary
+## 1. Executive Summary
 
 CyberMetric is a cybersecurity question-and-answer benchmark produced with retrieval-augmented generation. Its smaller releases (80 and 500 questions) are mostly reliable, but the larger ones carry irrelevant, grammatically broken, and technically wrong entries. This report audits the largest release, CyberMetric-10000, as a security-content reviewer and reports ten incorrect question-answer records. Each one is confirmed against a primary source (an RFC, a NIST FIPS or Special Publication, or a vendor protocol specification) or against an objective contradiction inside the dataset itself. The guiding principle is precision over volume: a valid pair flagged in error costs 2.5 points, so only rock-solid cases are reported and every rejected candidate is logged.
 
@@ -30,7 +28,7 @@ The result in one line:
 - Every finding is tied back to the published file at a fixed index by `code/verify_findings.py`, which reports: All findings match the published dataset at the stated indices.
 - The audited file is pinned by SHA-256, so a grader confirms the exact data reviewed without downloading anything.
 
-## 3. Dataset Under Review
+## 2. Dataset Under Review
 
 | Item | Value |
 |---|---|
@@ -43,7 +41,7 @@ The result in one line:
 
 The dataset records carry no built-in identifier, so each record is identified by its release and its 0-based position in the `questions` array, for example CyberMetric-10000 #2201, together with the quoted question text. This is the same field the dataset's own grader, `CyberMetric_evaluator.py`, scores against: it reads `item['solution']` as the answer key, which is exactly the field this audit flags as wrong.
 
-## 4. Review Method
+## 3. Review Method
 
 The audit used a three-stage pipeline. The scripts are in `code/`.
 
@@ -67,7 +65,7 @@ The audit used a three-stage pipeline. The scripts are in `code/`.
 
 Every record passed through the automated triage. The pipeline narrowed the set to 255 high-verifiability candidates (plus the nine duplicate-answer groups and the one duplicate-option record), and each of those was read in full and checked by hand. The exact triage output, including these counts, is saved in `evidence/triage_report.txt`.
 
-## 5. False-Positive Controls
+## 4. False-Positive Controls
 
 Because a valid pair flagged in error costs 2.5 points, the selection was deliberately conservative.
 
@@ -78,7 +76,7 @@ Because a valid pair flagged in error costs 2.5 points, the selection was delibe
 - Records whose wording is correct but whose declared solution is wrong were reported as answer errors; records whose declared option is defensible but whose stem states a false fact were reported as stem errors.
 - Internal cross-validation: where the dataset answers the same fact elsewhere, that second record was used as an independent check. Four of the ten findings are corroborated this way.
 
-## 6. Summary of Findings
+## 5. Summary of Findings
 
 | # | Record | Defect type | Declared | Should be |
 |---|---|---|---|---|
@@ -95,7 +93,7 @@ Because a valid pair flagged in error costs 2.5 points, the selection was delibe
 
 All ten records are in CyberMetric-10000.
 
-## 7. Detailed Findings
+## 6. Detailed Findings
 
 The starred option is the one the dataset declares correct.
 
@@ -179,14 +177,14 @@ The record attributes the private IPv4 ranges to "RFC1976". RFC 1976 is titled P
 
 Source: RFC 1918, Address Allocation for Private Internets; RFC 1976 (title verified, unrelated).
 
-## 8. Handling of the Brief's Four Edge Cases
+## 7. Handling of the Brief's Four Edge Cases
 
 - **Duplicate questions.** Several duplicate-question groups with differing answer text were found. Only one is a true contradiction with a verifiable correct value, reported as finding 2 (#162 vs #8548). The others are paraphrases or formatting differences and are listed as rejected in `evidence/rejected_candidates.md`.
 - **Multiple valid interpretations.** Where two records give different but individually correct answers (for example the phishing pair #599 / #2871, or the "least privilege" paraphrases), no finding was reported, because neither record is wrong.
 - **Incomplete answers.** Finding 7, and the "no option is correct" note in finding 3, cover records whose option set is incomplete or self-duplicating; these are reported as item-level defects.
 - **Correct wording but wrong declared solution.** Finding 1 (#2201) is the clearest example: the question is well formed, but the declared answer is the wrong phase of the handshake.
 
-## 9. Evidence Walkthrough
+## 8. Evidence Walkthrough
 
 The screenshots (in `evidence/screenshots/`) were captured on a clean checkout.
 
@@ -198,7 +196,7 @@ The screenshots (in `evidence/screenshots/`) were captured on a clean checkout.
 - **Figure 6, `C_tcp_contradiction.png`: internal contradiction, TCP handshake final phase (finding 1).** Record #2201 says SYN/ACK; records #3309, #3363 and #8590 end the handshake in ACK.
 - **Figure 7, `D_rfc1918_contradiction.png`: internal contradiction, RFC citation for private ranges (finding 10).** Record #5825 cites RFC 1976; records #8594 and #9706 cite RFC 1918 for the same ranges.
 
-## 10. Reproducing This Audit
+## 9. Reproducing This Audit
 
 From a clean checkout, with Python 3 and no third-party packages:
 
@@ -210,6 +208,6 @@ python3 verify_findings.py
 
 `verify_findings.py` ends with "All findings match the published dataset at the stated indices." The machine-readable findings are in `evidence/findings.json`; the submission table is in `evidence/review_table.csv`; rejected candidates are in `evidence/rejected_candidates.md`; the full triage output is in `evidence/triage_report.txt`.
 
-## 11. Conclusion
+## 10. Conclusion
 
 Ten records in CyberMetric-10000 are incorrect: five declare the wrong answer (findings 1, 2, 4, 7, 8), two mark one of a pair of equivalent or identical options (findings 3, 9), and two carry a false fact in the question stem (findings 6, 10); finding 5 declares an answer absent from the source it cites. Every finding is checkable from the quoted record and a primary source, four are reinforced by the dataset contradicting itself, and `verify_findings.py` ties each one back to the published dataset at a fixed index. The selection was controlled against false positives by reporting only primary-source or internal-contradiction cases and logging every rejected candidate.
