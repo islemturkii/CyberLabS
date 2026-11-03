@@ -47,7 +47,7 @@ The audit used a three-stage pipeline. The scripts are in `code/`.
 
 **Stage 1: triage (prioritisation only).** `code/triage.py` scans all 10,180 records for three objective signals: (a) duplicate or near-duplicate questions whose declared answers disagree; (b) high-verifiability records that pin a checkable fact such as a port number, an RFC or FIPS reference, a bit or key size, an OSI layer, or a named protocol behaviour; and (c) records in which two answer options are textually equivalent. An LLM was then handed these batches under the prompt in `code/triage_prompt.md`, strictly to produce a worklist. The LLM output was never treated as evidence.
 
-**Stage 2: manual verification.** Every candidate the triage surfaced was checked by hand against a primary source: the relevant RFC, a NIST FIPS or Special Publication, or a vendor protocol specification. Candidates that did not survive this check were recorded (section 8).
+**Stage 2: manual verification.** Every candidate the triage surfaced was checked by hand against a primary source: the relevant RFC, a NIST FIPS or Special Publication, or a vendor protocol specification. Candidates that did not survive this check were recorded (section 7).
 
 **Stage 3: reproducibility check.** `code/verify_findings.py` reads `evidence/findings.json`, pulls each referenced record straight out of the dataset, and confirms that the quoted text and declared answer match the published file at the stated index.
 
