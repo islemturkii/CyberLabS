@@ -1,0 +1,4 @@
+# Keep the audited dataset byte-for-byte as published (no CRLF/LF conversion),
+# so its SHA-256 is reproducible on every platform and matches the report.
+dataset/CyberMetric-10000-v1.json -text
+dataset/CyberMetric-2000-v1.json -text

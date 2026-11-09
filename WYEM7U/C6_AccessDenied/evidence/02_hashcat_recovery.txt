@@ -1,0 +1,22 @@
+C6 Access Denied - SHA-256 recovery (hashcat), reproducible
+===========================================================
+Step 1 - undo the reversible encodings to get the one-way target digest:
+    STORED (base64)  = Ey7oBe1cuGLLD2hvwcR1L/bDRi+kvGdN3MkxFkyWLyY=
+    base64 -> 32 bytes -> hex:
+    132ee805ed5cb862cb0f686fc1c4752ff6c3462fa4bc674ddcc931164c962f26   (this is rx)
+
+Step 2 - put the digest in a hash file:
+    echo 132ee805ed5cb862cb0f686fc1c4752ff6c3462fa4bc674ddcc931164c962f26 > target.hash
+
+Step 3 - brute force SHA-256 (mode 1400) by length over the full printable set:
+    hashcat -m 1400 -a 3 -O target.hash --increment --increment-min 1 --increment-max 6 '?a?a?a?a?a?a'
+
+Result:
+    132ee805ed5cb862cb0f686fc1c4752ff6c3462fa4bc674ddcc931164c962f26:aLkM8
+
+    Recovered password = aLkM8   (length 5, mixed case + digit)
+
+Note: a pure dictionary attack (rockyou, leaked-password corpora, language
+dictionaries, with best64/dive rules, UTF-8 and UTF-16, salted variants) does
+NOT find aLkM8 - it is a short random-looking string, not a real-world password.
+Equivalent pure-Python reproduction: python3 code/recover_mask.py

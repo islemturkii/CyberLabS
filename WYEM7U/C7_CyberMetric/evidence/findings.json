@@ -1,0 +1,145 @@
+{
+  "dataset": "CyberMetric-10000 (CyberMetric-10000-v1.json)",
+  "dataset_sha_note": "All record indices are 0-based positions in the 'questions' array of CyberMetric-10000-v1.json as published at github.com/cybermetric/CyberMetric (main branch).",
+  "findings": [
+    {
+      "id": "CyberMetric-10000 #2201",
+      "index": 2201,
+      "category": "Declared answer wrong (objective protocol fact)",
+      "question": "In the TCP three-way handshake sequence, what is the last phase?",
+      "options": {"A": "SYN flagged packet", "B": "SYN/ACK flagged packet", "C": "ACK flagged packet", "D": "FIN flagged packet"},
+      "declared": "B",
+      "correct": "C",
+      "defect": "The TCP three-way handshake proceeds SYN -> SYN/ACK -> ACK. The last phase is the client's ACK (option C). The marked answer SYN/ACK is the second (middle) phase, not the last.",
+      "sources": [
+        "RFC 9293, Transmission Control Protocol (TCP), Section 3.5 Establishing a Connection (three-way handshake: SYN, SYN-ACK, ACK). https://www.rfc-editor.org/rfc/rfc9293",
+        "Internal corroboration: CyberMetric-10000 records #3309, #3363 and #8590 all list the handshake order as SYN, SYN-ACK, ACK, confirming ACK is the final phase."
+      ]
+    },
+    {
+      "id": "CyberMetric-10000 #8548",
+      "index": 8548,
+      "category": "Declared answer wrong + internal inconsistency (verifiable count)",
+      "question": "How many functions are specified by NIST's cybersecurity framework?",
+      "options": {"A": "0", "B": "3", "C": "4", "D": "5"},
+      "declared": "C",
+      "correct": "D",
+      "defect": "NIST CSF 1.1 defines five Core Functions (Identify, Protect, Detect, Respond, Recover); CSF 2.0 (2024) defines six (adds Govern). The count is never four. The correct value 5 is present as option D. The dataset's own record #162 asks the identical question and correctly answers 5.",
+      "sources": [
+        "NIST, Framework for Improving Critical Infrastructure Cybersecurity, Version 1.1 (2018): five functions. https://www.nist.gov/cyberframework",
+        "NIST CSWP 29, The NIST Cybersecurity Framework (CSF) 2.0 (Feb 2024): six functions (Govern added). https://doi.org/10.6028/NIST.CSWP.29",
+        "Internal corroboration: CyberMetric-10000 record #162 answers the same question with 5."
+      ]
+    },
+    {
+      "id": "CyberMetric-10000 #9164",
+      "index": 9164,
+      "category": "Two identical options (internally inconsistent)",
+      "question": "Which elliptic curve digital signature scheme is known for having well-established security proofs?",
+      "options": {"A": "ECIES", "B": "ECDSA", "C": "EC-DSA", "D": "ECC-PS"},
+      "declared": "C",
+      "correct": "indeterminate (B and C name the same algorithm)",
+      "defect": "Options B 'ECDSA' and C 'EC-DSA' denote the identical algorithm (the Elliptic Curve Digital Signature Algorithm; 'EC-DSA' is merely an alternative spelling). The record marks C correct and B incorrect even though they are the same scheme, so the item cannot have a single correct answer.",
+      "sources": [
+        "FIPS 186-4, Digital Signature Standard (ECDSA). https://doi.org/10.6028/NIST.FIPS.186-4",
+        "ANSI X9.62 / ISO-IEC 14888-3 define ECDSA (also written EC-DSA) as one algorithm."
+      ]
+    },
+    {
+      "id": "CyberMetric-10000 #703",
+      "index": 703,
+      "category": "Declared answer wrong (protocol fact)",
+      "question": "Which VPN protocol uses SSL/TLS over port 443 and can use either TCP or UDP as the underlying protocol?",
+      "options": {"A": "OpenConnect", "B": "PPTP", "C": "OpenVPN", "D": "SSTP"},
+      "declared": "D",
+      "correct": "C",
+      "defect": "SSTP (Microsoft Secure Socket Tunneling Protocol) tunnels PPP over an SSL/TLS session carried on TCP port 443 ONLY; it has no UDP mode. The protocol that uses SSL/TLS and can run over either TCP or UDP is OpenVPN (option C). The distinguishing 'TCP or UDP' clause matches OpenVPN, not SSTP.",
+      "sources": [
+        "[MS-SSTP]: Secure Socket Tunneling Protocol (SSTP), Microsoft (SSTP runs over HTTPS/TCP 443). https://learn.microsoft.com/openspecs/windows_protocols/ms-sstp",
+        "OpenVPN reference manual, --proto tcp|udp (OpenVPN supports both TCP and UDP). https://openvpn.net/community-resources/reference-manual-for-openvpn-2-6/"
+      ]
+    },
+    {
+      "id": "CyberMetric-10000 #2753",
+      "index": 2753,
+      "category": "Declared answer not supported by the cited source",
+      "question": "Which of the following actions are considered unacceptable and unethical according to RFC 1087, Ethics and the Internet?",
+      "options": {"A": "Actions that disrupt organizational activities", "B": "Actions that compromise the privacy of users", "C": "Actions that compromise the privacy of classified information", "D": "Actions in which a computer is used in a manner inconsistent with a stated security policy"},
+      "declared": "D",
+      "correct": "B",
+      "defect": "RFC 1087 enumerates five activities characterized as unethical and unacceptable: (a) seeks unauthorized access, (b) disrupts the intended use of the Internet, (c) wastes resources, (d) destroys the integrity of computer-based information, and (e) compromises the privacy of users. Option B is item (e) verbatim. The marked answer D ('inconsistent with a stated security policy') does not appear anywhere in RFC 1087.",
+      "sources": [
+        "RFC 1087, Ethics and the Internet, Internet Activities Board, Jan 1989, the (a)-(e) list of unethical/unacceptable activities. https://www.rfc-editor.org/rfc/rfc1087"
+      ]
+    },
+    {
+      "id": "CyberMetric-10000 #9772",
+      "index": 9772,
+      "category": "False attribution in stem (technically wrong record)",
+      "question": "Which standard cryptographic algorithm was developed by RSA Security and is specified as the successor to SHA-1, producing a message digest of 256 bits?",
+      "options": {"A": "SHA-384", "B": "SHA-256", "C": "HMAC", "D": "SHA-512"},
+      "declared": "B",
+      "correct": "SHA-256 is the 256-bit SHA-1 successor, but it was NOT developed by RSA Security",
+      "defect": "The premise is false. SHA-256 (the SHA-2 family) was designed by the NSA and published by NIST in FIPS 180-2 (2002); it was not developed by RSA Security. RSA Security (Ron Rivest) authored the MD-series (MD2/MD4/MD5), not any SHA algorithm. The record states a false historical/technical fact about the answer it marks correct.",
+      "sources": [
+        "NIST FIPS 180-2 / 180-4, Secure Hash Standard (SHA-2 published by NIST, designed by NSA). https://doi.org/10.6028/NIST.FIPS.180-4",
+        "SHA-2 history (designed by the U.S. National Security Agency). https://en.wikipedia.org/wiki/SHA-2"
+      ]
+    },
+    {
+      "id": "CyberMetric-10000 #2820",
+      "index": 2820,
+      "category": "Declared answer wrong (definitional)",
+      "question": "What does a asymmetrical cryptographic system use to create digital signatures and establish secure communications?",
+      "options": {"A": "A single private key", "B": "Two different public keys", "C": "Two different private keys", "D": "A single public key"},
+      "declared": "C",
+      "correct": "should be 'a public key and a private key' (not offered); marked answer is wrong",
+      "defect": "An asymmetric (public-key) cryptosystem uses a key pair made of one public key and one private key, not 'two different private keys'. The marked answer C misdescribes asymmetric cryptography; no option states the correct public/private pair, so the item has no correct answer.",
+      "sources": [
+        "NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (asymmetric key pair = one public, one private key). https://doi.org/10.6028/NIST.SP.800-57pt1r5"
+      ]
+    },
+    {
+      "id": "CyberMetric-10000 #5611",
+      "index": 5611,
+      "category": "Declared answer wrong (definitional)",
+      "question": "The Diffie-Hellman Key Exchange is primarily designed for:",
+      "options": {"A": "Public key distribution", "B": "Hash function implementation", "C": "Symmetric key encryption", "D": "Private key distribution"},
+      "declared": "D",
+      "correct": "A",
+      "defect": "Diffie-Hellman is a key-agreement protocol: two parties establish a shared secret over an insecure channel. Diffie and Hellman's 1976 paper introduced it as a 'public key distribution system'. It does not distribute pre-existing private keys, so the marked answer D ('Private key distribution') is wrong; the correct option is A ('Public key distribution').",
+      "sources": [
+        "W. Diffie and M. Hellman, New Directions in Cryptography, IEEE Trans. Inf. Theory 22(6), 1976 (introduces 'public key distribution systems'). https://ee.stanford.edu/~hellman/publications/24.pdf",
+        "RFC 2631, Diffie-Hellman Key Agreement Method. https://www.rfc-editor.org/rfc/rfc2631"
+      ]
+    },
+    {
+      "id": "CyberMetric-10000 #869",
+      "index": 869,
+      "category": "Two equivalent options (internally inconsistent)",
+      "question": "What is the main purpose of the Rho step function in the SHA-3 algorithm?",
+      "options": {"A": "Bitwise rotation", "B": "Circular bit shift", "C": "Permutation of bits", "D": "Addition modulo"},
+      "declared": "B",
+      "correct": "A and B are equivalent; both correct",
+      "defect": "In Keccak/SHA-3 the rho step rotates the bits within each lane by a fixed offset, i.e. a cyclic (circular) shift. Options A 'Bitwise rotation' and B 'Circular bit shift' name the same operation, so both are correct descriptions of rho. Marking only B correct (and A wrong) is inconsistent.",
+      "sources": [
+        "NIST FIPS 202, SHA-3 Standard, Section 3.2.2 (the rho step performs cyclic shifts/rotations of the lanes). https://doi.org/10.6028/NIST.FIPS.202"
+      ]
+    },
+    {
+      "id": "CyberMetric-10000 #5825",
+      "index": 5825,
+      "category": "False standard citation in stem (security-relevant)",
+      "question": "Which choice below is NOT one of the legal IP address ranges specified by RFC1976 and reserved by the Internet Assigned Numbers Authority (IANA) for nonroutable private addresses?",
+      "options": {"A": "10.0.0.0 - 10.255.255.255", "B": "172.16.0.0 - 172.31.255.255", "C": "127.0.0.0 - 127.0.255.255", "D": "192.168.0.0 - 192.168.255.255"},
+      "declared": "C",
+      "correct": "governing standard is RFC 1918, not RFC 1976",
+      "defect": "The record attributes the private (non-routable) IPv4 ranges to 'RFC1976'. RFC 1976 is titled 'PPP for Data Compression in Data Circuit-Terminating Equipment (DCE)' and has nothing to do with IP addressing. The private ranges are defined by RFC 1918. The cited authority is false. (Option C, 127/8, is indeed loopback and not a private range, but the stem's standard reference is wrong.)",
+      "sources": [
+        "RFC 1918, Address Allocation for Private Internets (defines 10/8, 172.16/12, 192.168/16). https://www.rfc-editor.org/rfc/rfc1918",
+        "RFC 1976, PPP for Data Compression in Data Circuit-Terminating Equipment (DCE) (title verified; unrelated to IP addressing). https://www.rfc-editor.org/rfc/rfc1976",
+        "Internal corroboration: CyberMetric-10000 records #8594 and #9706 cite RFC 1918 (not 1976) for the same private ranges."
+      ]
+    }
+  ]
+}
